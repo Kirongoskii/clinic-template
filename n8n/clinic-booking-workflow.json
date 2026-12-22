@@ -1,0 +1,166 @@
+{
+  "name": "Clinic \u2014 Appointment Intake, Triage & Owner Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lavington-clinic-booking",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Clinic Booking Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "lavington-clinic-booking"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst a = body.appointment || body;\nconst dept = String(a.department || 'Cosmetic & Restorative Dentistry');\nconst specialists = {\n  'cosmetic': 'Dr. Amina Hassan',\n  'ortho': 'Dr. Kevin Mwangi',\n  'executive': 'Dr. Njeri Wairimu',\n  'derma': 'Dr. Zawadi Njoki'\n};\nlet lead = a.specialist || specialists.cosmetic;\nconst dl = dept.toLowerCase();\nif (!a.specialist) {\n  if (dl.includes('ortho')) lead = specialists.ortho;\n  else if (dl.includes('executive')) lead = specialists.executive;\n  else if (dl.includes('derma')) lead = specialists.derma;\n}\nconst notes = String(a.notes || '').toLowerCase();\nconst urgent = /pain|toothache|urgent|emergency|same-day|swelling/.test(notes);\nconst eatTime = new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi', hour12: false });\nreturn [{ json: {\n  ref_code: a.ref_code || 'LDM-NEW',\n  patient_name: a.patient_name || 'Patient',\n  phone: a.phone || '',\n  email: a.email || '',\n  department: dept,\n  specialist: lead,\n  appointment_date: a.appointment_date || '',\n  time_slot: a.time_slot || '',\n  insurance_provider: a.insurance_provider || 'Cash / M-Pesa',\n  estimated_ksh: Number(a.estimated_ksh || 0),\n  notes: a.notes || 'None',\n  is_urgent: urgent,\n  priority: urgent ? 'URGENT \u2014 same-day triage' : 'Routine booking',\n  received_at_eat: eatTime + ' EAT'\n} }];"
+      },
+      "id": "node-triage",
+      "name": "Triage Appointment & Assign Specialist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-urgent",
+              "leftValue": "={{ $json.is_urgent }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-if-urgent",
+      "name": "Urgent / Same-Day?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.OWNER_ALERT_EMAIL || 'care@lavingtonclinic.co.ke' }}",
+        "subject": "={{ ($json.is_urgent ? '[URGENT] ' : '[NEW BOOKING] ') + $json.ref_code + ' \u2014 ' + $json.patient_name + ' \u00b7 ' + $json.department }}",
+        "emailType": "text",
+        "message": "={{ 'Lavington Dental & Medical \u2014 New Appointment\\n\\nReference: ' + $json.ref_code + '\\nPriority: ' + $json.priority + '\\nPatient: ' + $json.patient_name + ' (' + $json.phone + ' | ' + $json.email + ')\\nDepartment: ' + $json.department + '\\nSpecialist: ' + $json.specialist + '\\nWhen: ' + $json.appointment_date + ' at ' + $json.time_slot + '\\nInsurance / Payment: ' + $json.insurance_provider + '\\nEstimated KSh: ' + Number($json.estimated_ksh).toLocaleString() + '\\nLogged At: ' + $json.received_at_eat + '\\n\\nNotes:\\n' + $json.notes + '\\n\\nClinic Desk: https://clinic-template.vercel.app/admin' }}",
+        "options": {}
+      },
+      "id": "node-gmail-alert",
+      "name": "Send Gmail Owner Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        980,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'received', ref_code: $json.ref_code, specialist: $json.specialist, priority: $json.priority, logged_at: $json.received_at_eat }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-webhook-response",
+      "name": "Return Booking Receipt",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1220,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Clinic Booking Webhook": {
+      "main": [
+        [
+          {
+            "node": "Triage Appointment & Assign Specialist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triage Appointment & Assign Specialist": {
+      "main": [
+        [
+          {
+            "node": "Urgent / Same-Day?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent / Same-Day?": {
+      "main": [
+        [
+          {
+            "node": "Send Gmail Owner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Gmail Owner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Gmail Owner Alert": {
+      "main": [
+        [
+          {
+            "node": "Return Booking Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Nairobi"
+  },
+  "tags": [
+    {
+      "name": "Origin Technologies"
+    },
+    {
+      "name": "Clinic"
+    }
+  ]
+}

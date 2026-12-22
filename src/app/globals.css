@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --porcelain: #fafbf9;
+  --porcelain-2: #f1f3ef;
+  --eucalyptus: #132622;
+  --eucalyptus-2: #1b332d;
+  --sage: #4a6b5d;
+  --sage-light: #8fae9f;
+  --champagne: #c5a46d;
+  --champagne-light: #dcc493;
+  --ink-muted: #55635d;
+  --rule: rgba(19, 38, 34, 0.14);
+  --rule-strong: rgba(19, 38, 34, 0.3);
+  --rule-dark: rgba(250, 251, 249, 0.14);
+}
+
+@theme inline {
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--porcelain);
+  color: var(--eucalyptus);
+}
+
+body {
+  background-color: var(--porcelain);
+  color: var(--eucalyptus);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-eucalyptus-grid {
+  background-color: var(--eucalyptus);
+  background-image:
+    linear-gradient(to right, rgba(250, 251, 249, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 251, 249, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.bg-porcelain-grid {
+  background-image: linear-gradient(to right, rgba(19, 38, 34, 0.045) 1px, transparent 1px);
+  background-size: 96px 100%;
+}
+
+/* ---------- Motion (intentionally active regardless of prefers-reduced-motion) ---------- */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hairlineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes kenBurns {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.75; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-rise { animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-rise-1 { animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+.animate-rise-2 { animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.animate-rise-3 { animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+.animate-hairline { transform-origin: left center; animation: hairlineDraw 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-kenburns { animation: kenBurns 26s ease-in-out infinite; will-change: transform; }
+.animate-beacon { animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.animate-marquee { animation: marquee 38s linear infinite; }
+.animate-spin-slow { animation: spinSlow 28s linear infinite; }
+.animate-drawer { animation: drawerIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-bar { transform-origin: left center; animation: barGrow 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-float { animation: floatSoft 6s ease-in-out infinite; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.img-zoom { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .img-zoom { transform: scale(1.05); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }

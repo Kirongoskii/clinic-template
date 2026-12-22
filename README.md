@@ -2,7 +2,7 @@
 
 Flagship Kenyan private clinic & dental studio website template by **Origin Technologies**.
 
-- Live: https://clinic-template.vercel.app · Clinic Desk: https://clinic-template.vercel.app/admin
+- Live: https://clinic-template-origin-technologies1.vercel.app · Clinic Desk: https://clinic-template-origin-technologies1.vercel.app/admin
 - Stack: Next.js 16, React 19, Tailwind CSS 4, Three.js, Supabase (Postgres), n8n blueprint.
 
 ## Features

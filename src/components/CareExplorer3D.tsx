@@ -350,7 +350,8 @@ export default function CareExplorer3D({ activeId, onSelect }: CareExplorer3DPro
       // Project node positions for HTML labels
       const w = mount.clientWidth;
       const h = mount.clientHeight;
-      const placed: { x: number; y: number; w: number }[] = [];
+      type Item = { label: HTMLButtonElement; cx: number; cy: number; w: number; h: number; behind: boolean; active: boolean };
+      const items: Item[] = [];
       DEPARTMENTS.forEach((d) => {
         const label = labelRefs.current[d.id];
         if (!label) return;
@@ -360,20 +361,36 @@ export default function CareExplorer3D({ activeId, onSelect }: CareExplorer3DPro
         const x = (tmp.x * 0.5 + 0.5) * w;
         const y = (-tmp.y * 0.5 + 0.5) * h;
         const lw = label.offsetWidth || 120;
+        const lh = label.offsetHeight || 24;
         const cx = Math.min(Math.max(x, lw / 2 + 6), w - lw / 2 - 6);
-        let cy = Math.min(Math.max(y - 26, 14), h - 14);
-        // Nudge labels apart vertically when they would overlap
-        for (let guard = 0; guard < 6; guard++) {
-          const hit = placed.find((q) => Math.abs(q.y - cy) < 27 && Math.abs(q.x - cx) < (q.w + lw) / 2 + 4);
-          if (!hit) break;
-          cy = hit.y + (cy >= hit.y ? 26 : -26);
-          cy = Math.min(Math.max(cy, 14), h - 14);
-        }
-        placed.push({ x: cx, y: cy, w: lw });
-        label.style.transform = `translate(-50%, -50%) translate(${cx}px, ${cy}px)`;
-        const behind = dist < -0.4;
-        label.style.opacity = behind && d.id !== active ? "0.45" : "1";
+        const cy = Math.min(Math.max(y - 26, lh / 2 + 4), h - lh / 2 - 4);
+        items.push({ label, cx, cy, w: lw, h: lh, behind: dist < -0.4, active: d.id === active });
       });
+      // Relax label rectangles apart (vertical first, then horizontal) so none overlap
+      for (let iter = 0; iter < 12; iter++) {
+        let moved = false;
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i];
+            const b = items[j];
+            const ox = (a.w + b.w) / 2 + 6 - Math.abs(a.cx - b.cx);
+            const oy = (a.h + b.h) / 2 + 5 - Math.abs(a.cy - b.cy);
+            if (ox <= 0 || oy <= 0) continue;
+            moved = true;
+            if (oy <= ox + 40) {
+              const dir = b.cy >= a.cy ? 1 : -1;
+              a.cy -= (dir * oy) / 2;
+              b.cy += (dir * oy) / 2;
+            }
+          }
+        }
+        for (const it of items) it.cy = Math.min(Math.max(it.cy, it.h / 2 + 4), h - it.h / 2 - 4);
+        if (!moved) break;
+      }
+      for (const it of items) {
+        it.label.style.transform = "translate(-50%, -50%) translate(" + it.cx + "px, " + it.cy + "px)";
+        it.label.style.opacity = it.behind && !it.active ? "0.45" : "1";
+      }
     };
     animate();
 

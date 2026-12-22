@@ -828,18 +828,18 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                         setSpecialist(specialistForDepartment(id).name);
                         setTreatmentId(undefined);
                       }}
-                      className={field}
+                      className={field + " pr-9"}
                     >
                       {DEPARTMENTS.map((d) => (
                         <option key={d.id} value={d.id}>
-                          {d.name}
+                          {d.short}
                         </option>
                       ))}
                     </select>
                   </label>
                   <label className="block">
                     <span className={label}>Specialist</span>
-                    <select value={specialist} onChange={(e) => setSpecialist(e.target.value)} className={field}>
+                    <select value={specialist} onChange={(e) => setSpecialist(e.target.value)} className={field + " pr-9"}>
                       {SPECIALISTS.map((s) => (
                         <option key={s.id} value={s.name}>
                           {s.name}
@@ -853,7 +853,7 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                   </label>
                   <label className="block">
                     <span className={label}>Insurance / Payment</span>
-                    <select value={cover} onChange={(e) => setCover(e.target.value)} className={field}>
+                    <select value={cover} onChange={(e) => setCover(e.target.value)} className={field + " pr-9"}>
                       {["Cash / M-Pesa", "SHA / SHIF", "AAR Insurance", "Jubilee Insurance", "Britam", "CIC Insurance", "APA Insurance", "Jubilee / AAR / Britam Comprehensive"].map((c) => (
                         <option key={c} value={c}>
                           {c}
@@ -892,7 +892,7 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                 <div className="grid gap-5 md:grid-cols-3">
                   <label className="block">
                     <span className={label}>Full Name</span>
-                    <input value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Achieng Otieno" className={field} />
+                    <input value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Achieng Otieno" className={field + " pr-9"} />
                   </label>
                   <label className="block">
                     <span className={label}>Phone / WhatsApp</span>
@@ -900,7 +900,7 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                   </label>
                   <label className="block">
                     <span className={label}>Email (optional)</span>
-                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={field} />
+                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={field + " pr-9"} />
                   </label>
                 </div>
 

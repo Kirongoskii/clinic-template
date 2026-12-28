@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --porcelain: #fafbf9;
-  --porcelain-2: #f1f3ef;
-  --eucalyptus: #132622;
+  --porcelain: #FBF7F0;
+  --porcelain-2: #E7EEE8;
+  --eucalyptus: #163E39;
   --eucalyptus-2: #1b332d;
-  --sage: #4a6b5d;
+  --sage: #2F6B5F;
   --sage-light: #8fae9f;
-  --champagne: #c5a46d;
-  --champagne-light: #dcc493;
-  --ink-muted: #55635d;
+  --champagne: #F0B49A;
+  --champagne-light: #F6CBB6;
+  --ink-muted: #4F625C;
   --rule: rgba(19, 38, 34, 0.14);
   --rule-strong: rgba(19, 38, 34, 0.3);
   --rule-dark: rgba(250, 251, 249, 0.14);
@@ -18,7 +18,7 @@
 @theme inline {
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-mono: var(--font-plus-jakarta), sans-serif;
 }
 
 html {
@@ -41,6 +41,7 @@ section[id] {
 
 .font-editorial {
   font-family: var(--font-serif);
+  font-weight: 350;
 }
 
 .font-tabular {
@@ -50,15 +51,6 @@ section[id] {
 
 .bg-eucalyptus-grid {
   background-color: var(--eucalyptus);
-  background-image:
-    linear-gradient(to right, rgba(250, 251, 249, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(250, 251, 249, 0.03) 1px, transparent 1px);
-  background-size: 96px 96px;
-}
-
-.bg-porcelain-grid {
-  background-image: linear-gradient(to right, rgba(19, 38, 34, 0.045) 1px, transparent 1px);
-  background-size: 96px 100%;
 }
 
 /* ---------- Motion (intentionally active regardless of prefers-reduced-motion) ---------- */

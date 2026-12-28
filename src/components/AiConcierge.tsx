@@ -90,20 +90,20 @@ export default function AiConcierge() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:justify-end sm:p-6" role="dialog" aria-modal="true" aria-label="AI Patient Concierge">
-      <button type="button" aria-label="Close concierge" className="absolute inset-0 bg-[#132622]/45 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
-      <div className="animate-drawer relative flex h-[86vh] w-full flex-col overflow-hidden border border-[#132622]/15 bg-[#FAFBF9] shadow-[0_30px_80px_-20px_rgba(19,38,34,0.45)] sm:h-[min(640px,88vh)] sm:w-[420px]">
-        <div className="flex items-center justify-between border-b border-[#FAFBF9]/15 bg-[#132622] px-5 py-4 text-[#FAFBF9]">
+    <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:justify-end sm:p-6" role="dialog" aria-modal="true" aria-label="Ask Lavington">
+      <button type="button" aria-label="Close concierge" className="absolute inset-0 bg-[#163E39]/45 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
+      <div className="animate-drawer relative flex h-[86vh] w-full flex-col overflow-hidden border border-[#163E39]/15 bg-[#FBF7F0] shadow-[0_30px_80px_-20px_rgba(19,38,34,0.45)] sm:h-[min(640px,88vh)] sm:w-[420px]">
+        <div className="flex items-center justify-between border-b border-[#FBF7F0]/15 bg-[#163E39] px-5 py-4 text-[#FBF7F0]">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C5A46D]/60 text-[#C5A46D]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0B49A]/60 text-[#F0B49A]">
               <Sparkles className="h-4 w-4" />
             </span>
             <div>
-              <p className="font-editorial text-xl leading-none">Patient Concierge</p>
-              <p className="mt-1 font-tabular text-[10px] uppercase tracking-[0.18em] text-[#FAFBF9]/60">AI triage & booking · Lavington</p>
+              <p className="font-editorial text-xl leading-none">Ask Lavington</p>
+              <p className="mt-1 font-tabular text-[13px] text-[#FBF7F0]/60 font-medium">Questions about treatments and booking</p>
             </div>
           </div>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-full p-2 text-[#FAFBF9]/70 transition hover:bg-[#FAFBF9]/10 hover:text-[#FAFBF9]">
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-full p-2 text-[#FBF7F0]/70 transition hover:bg-[#FBF7F0]/10 hover:text-[#FBF7F0]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -114,10 +114,10 @@ export default function AiConcierge() {
               <div
                 className={`max-w-[88%] px-4 py-3 text-[13.5px] leading-relaxed ${
                   m.role === "user"
-                    ? "bg-[#4A6B5D] text-[#FAFBF9]"
+                    ? "bg-[#2F6B5F] text-[#FBF7F0]"
                     : m.urgent
-                      ? "border-l-2 border-[#C5A46D] bg-[#F1F3EF] text-[#132622]"
-                      : "border border-[#132622]/10 bg-white text-[#132622]"
+                      ? "border-l-2 border-[#F0B49A] bg-[#E7EEE8] text-[#163E39]"
+                      : "border border-[#163E39]/10 bg-white text-[#163E39]"
                 }`}
               >
                 <p>{m.text}</p>
@@ -128,7 +128,7 @@ export default function AiConcierge() {
                       setOpen(false);
                       requestBooking({ department: m.department, specialist: m.specialist });
                     }}
-                    className="mt-3 inline-flex items-center gap-1.5 border-b border-[#C5A46D] pb-0.5 font-tabular text-[11px] uppercase tracking-[0.16em] text-[#132622]"
+                    className="mt-3 inline-flex items-center gap-1.5 border-b border-[#F0B49A] pb-0.5 font-tabular text-[13px] text-[#163E39] font-medium"
                   >
                     Pre-fill appointment {m.specialist ? `with ${m.specialist}` : ""} <ArrowUpRight className="h-3 w-3" />
                   </button>
@@ -137,13 +137,13 @@ export default function AiConcierge() {
                   <a
                     href="#estimator"
                     onClick={() => setOpen(false)}
-                    className="mt-3 inline-flex items-center gap-1.5 border-b border-[#C5A46D] pb-0.5 font-tabular text-[11px] uppercase tracking-[0.16em] text-[#132622]"
+                    className="mt-3 inline-flex items-center gap-1.5 border-b border-[#F0B49A] pb-0.5 font-tabular text-[13px] text-[#163E39] font-medium"
                   >
                     Open insurance estimator <ArrowUpRight className="h-3 w-3" />
                   </a>
                 )}
                 {m.role === "assistant" && m.action === "call" && (
-                  <a href="tel:+254113196070" className="mt-3 inline-flex items-center gap-1.5 border-b border-[#C5A46D] pb-0.5 font-tabular text-[11px] uppercase tracking-[0.16em]">
+                  <a href="tel:+254113196070" className="mt-3 inline-flex items-center gap-1.5 border-b border-[#F0B49A] pb-0.5 font-tabular text-[13px] font-medium ">
                     Call +254 113 196 070 <ArrowUpRight className="h-3 w-3" />
                   </a>
                 )}
@@ -152,7 +152,7 @@ export default function AiConcierge() {
           ))}
           {loading && (
             <div className="flex justify-start">
-              <div className="border border-[#132622]/10 bg-white px-4 py-3 font-tabular text-[11px] uppercase tracking-[0.16em] text-[#55635d]">Consulting the studio…</div>
+              <div className="border border-[#163E39]/10 bg-white px-4 py-3 font-tabular text-[13px] text-[#4F625C] font-medium">One moment…</div>
             </div>
           )}
           {messages.length <= 1 && (
@@ -162,7 +162,7 @@ export default function AiConcierge() {
                   key={q}
                   type="button"
                   onClick={() => void send(q)}
-                  className="border border-[#132622]/15 bg-white px-3 py-1.5 text-left text-[12px] text-[#132622] transition hover:border-[#C5A46D]"
+                  className="border border-[#163E39]/15 bg-white px-3 py-1.5 text-left text-[12px] text-[#163E39] transition hover:border-[#F0B49A]"
                 >
                   {q}
                 </button>
@@ -176,20 +176,20 @@ export default function AiConcierge() {
             e.preventDefault();
             void send(input);
           }}
-          className="flex items-center gap-2 border-t border-[#132622]/10 bg-white px-4 py-3"
+          className="flex items-center gap-2 border-t border-[#163E39]/10 bg-white px-4 py-3"
         >
           <input
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about treatments, fees, insurance…"
-            className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[14px] text-[#132622] outline-none placeholder:text-[#55635d]/70"
+            className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[14px] text-[#163E39] outline-none placeholder:text-[#4F625C]/70"
           />
-          <button type="submit" disabled={loading || !input.trim()} aria-label="Send" className="flex h-10 w-10 items-center justify-center bg-[#132622] text-[#FAFBF9] transition hover:bg-[#4A6B5D] disabled:opacity-40">
+          <button type="submit" disabled={loading || !input.trim()} aria-label="Send" className="flex h-10 w-10 items-center justify-center bg-[#163E39] text-[#FBF7F0] transition hover:bg-[#2F6B5F] disabled:opacity-40">
             <Send className="h-4 w-4" />
           </button>
         </form>
-        <p className="border-t border-[#132622]/10 bg-[#F1F3EF] px-4 py-2 text-[10.5px] leading-snug text-[#55635d]">
+        <p className="border-t border-[#163E39]/10 bg-[#E7EEE8] px-4 py-2 text-[10.5px] leading-snug text-[#4F625C]">
           Guidance only, not a diagnosis. Emergencies: call 999 / 112.
         </p>
       </div>

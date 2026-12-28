@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import SiteHeader, { Logo } from "@/components/SiteHeader";
 import AiConcierge from "@/components/AiConcierge";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import {
   CLINIC,
   COVER_TIERS,
@@ -505,6 +506,7 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
+  const [bookStep, setBookStep] = useState<1 | 2>(1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<BookingResult | null>(null);
@@ -671,6 +673,16 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
               </div>
             ) : (
               <form onSubmit={submit} className="space-y-6">
+                <div>
+                  <div className="flex items-center justify-between text-[12.5px] font-medium text-[#4F625C]">
+                    <span>Step {bookStep} of 2 · {bookStep === 1 ? "Choose department, day & time" : "Your contact details"}</span>
+                    <span className="font-tabular text-[#163E39]">{bookStep === 1 ? "40%" : "82%"}</span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E7EEE8]" role="progressbar" aria-valuenow={bookStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="h-full bg-[#163E39] transition-all duration-300" style={{ width: bookStep === 1 ? "40%" : "82%" }} />
+                  </div>
+                </div>
+                <div className={bookStep === 1 ? "space-y-6" : "hidden"}>
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className="block">
                     <span className={label}>Department</span>
@@ -743,6 +755,22 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                   </div>
                 </div>
 
+                <div className="flex items-center justify-between gap-4 border-t border-[#163E39]/10 pt-5">
+                  <div>
+                    <p className={label}>{treatment ? `Estimated · ${treatment.name}` : "Consultation fee"}</p>
+                    <p className="mt-0.5 font-tabular text-[18px]">{formatKsh(estimate)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setBookStep(2)}
+                    data-step-next
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#163E39] px-7 py-3.5 text-[14px] font-semibold text-[#FBF7F0] transition-all hover:bg-[#2F6B5F] active:scale-[0.98] cursor-pointer"
+                  >
+                    Continue to patient details <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+                </div>
+                <div className={bookStep === 2 ? "space-y-6" : "hidden"}>
                 <div className="grid gap-5 md:grid-cols-3">
                   <label className="block">
                     <span className={label}>Full Name</span>
@@ -770,10 +798,16 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                     <p className={label}>{treatment ? `Estimated · ${treatment.name}` : "Consultation fee"}</p>
                     <p className="mt-1 font-tabular text-[20px]">{formatKsh(estimate)}</p>
                   </div>
-                  <button type="submit" disabled={submitting} className="rounded-full group inline-flex items-center justify-center gap-3 bg-[#163E39] px-8 py-4 text-[13px] font-medium text-[#FBF7F0] transition hover:bg-[#2F6B5F] disabled:opacity-60">
-                    {submitting ? "Reserving…" : "Confirm Appointment"}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button type="button" onClick={() => setBookStep(1)} className="min-h-[48px] rounded-xl border border-[#163E39]/25 px-4 text-[14px] font-medium text-[#163E39] hover:border-[#163E39] cursor-pointer">
+                      ← Back
+                    </button>
+                    <button type="submit" disabled={submitting} className="rounded-xl group inline-flex min-h-[48px] items-center justify-center gap-3 bg-[#163E39] px-8 py-3.5 text-[14px] font-semibold text-[#FBF7F0] transition-all hover:bg-[#2F6B5F] active:scale-[0.98] disabled:opacity-60 cursor-pointer">
+                      {submitting ? "Reserving…" : "Confirm Appointment"}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </div>
+                </div>
                 </div>
               </form>
             )}
@@ -910,6 +944,7 @@ export default function HomeClient() {
         <Visit />
       </main>
       <Footer />
+      <MobileStickyCta />
       <AiConcierge />
     </>
   );

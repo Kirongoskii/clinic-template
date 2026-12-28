@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -566,8 +566,39 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
     return estimateOutOfPocket(treatment.priceKsh, tier, treatment.department).outOfPocket;
   }, [treatment, cover, department]);
 
+  const bookStep1Ref = useRef<HTMLDivElement>(null);
+
+  const validateBookStep1 = (): boolean => {
+    const container = bookStep1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceBookStep = () => {
+    if (validateBookStep1()) setBookStep(2);
+  };
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (bookStep === 1) {
+      advanceBookStep();
+      return;
+    }
+    if (!validateBookStep1()) {
+      setBookStep(1);
+      setTimeout(() => validateBookStep1(), 0);
+      return;
+    }
     setError("");
     if (!name.trim() || !phone.trim()) {
       setError("Please enter your name and phone number.");
@@ -649,40 +680,64 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                 <p className="mt-6 font-tabular text-[13px] text-[#4F625C] font-medium">Appointment requested</p>
                 <p className="mt-2 font-editorial text-[56px] leading-none tracking-[-0.02em] md:text-[72px]">{result.ref_code}</p>
                 <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[#34504A]">
-                  Thank you, {name}. Your visit for <strong>{result.appointment.department}</strong> with {result.appointment.specialist} is requested for{" "}
+                  You&rsquo;re all set, {name}. Your visit for <strong>{result.appointment.department}</strong> with {result.appointment.specialist} is requested for{" "}
                   <span className="font-tabular">{result.appointment.appointment_date}</span> at <span className="font-tabular">{result.appointment.time_slot}</span>.
                 </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full inline-flex items-center gap-2 bg-[#163E39] px-6 py-3.5 text-[13px] font-medium text-[#FBF7F0] transition hover:bg-[#2F6B5F]">
+                <div className="mt-5 max-w-lg rounded-xl border border-[#163E39]/12 bg-[#F4F8F5] p-4 text-[13.5px] leading-relaxed text-[#34504A]">
+                  <p className="font-semibold text-[#163E39]">What happens next</p>
+                  <ul className="mt-1.5 space-y-1">
+                    <li>1. Keep reference <strong className="font-tabular text-[#163E39]">{result.ref_code}</strong> for reception check-in.</li>
+                    <li>2. Confirm your slot or share insurance details directly with our reception desk on WhatsApp below.</li>
+                  </ul>
+                </div>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href={result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="rounded-full inline-flex items-center gap-2 bg-[#163E39] px-6 py-3.5 text-[13px] font-medium text-[#FBF7F0] transition-all hover:bg-[#2F6B5F] active:scale-[0.98]">
                     <MessageCircle className="h-4 w-4" /> Confirm on WhatsApp
                   </a>
                   <button
                     type="button"
                     onClick={() => {
                       setResult(null);
+                      setBookStep(1);
                       setName("");
                       setPhone("");
                       setEmail("");
                       setNotes("");
                     }}
-                    className="border border-[#163E39]/20 px-6 py-3.5 text-[13px] font-medium"
+                    className="cursor-pointer border border-[#163E39]/20 px-6 py-3.5 text-[13px] font-medium transition-all hover:border-[#163E39] active:scale-[0.98]"
                   >
                     Book another visit
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={submit} className="space-y-6">
+              <form
+                onSubmit={submit}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && bookStep === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                    e.preventDefault();
+                    advanceBookStep();
+                  }
+                }}
+                onInvalidCapture={(e) => {
+                  if (bookStep === 2 && bookStep1Ref.current?.contains(e.target as Node)) {
+                    e.preventDefault();
+                    const target = e.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                    setBookStep(1);
+                    setTimeout(() => { target.reportValidity(); target.focus(); }, 0);
+                  }
+                }}
+                className="space-y-6"
+              >
                 <div>
                   <div className="flex items-center justify-between text-[12.5px] font-medium text-[#4F625C]">
                     <span>Step {bookStep} of 2 · {bookStep === 1 ? "Choose department, day & time" : "Your contact details"}</span>
-                    <span className="font-tabular text-[#163E39]">{bookStep === 1 ? "40%" : "82%"}</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E7EEE8]" role="progressbar" aria-valuenow={bookStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="h-full bg-[#163E39] transition-all duration-300" style={{ width: bookStep === 1 ? "40%" : "82%" }} />
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E7EEE8]" role="progressbar" aria-valuenow={bookStep} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${bookStep} of 2`}>
+                    <div className="h-full bg-[#163E39] transition-all duration-300" style={{ width: bookStep === 1 ? "35%" : "80%" }} />
                   </div>
                 </div>
-                <div className={bookStep === 1 ? "space-y-6" : "hidden"}>
+                <div ref={bookStep1Ref} className={bookStep === 1 ? "space-y-6" : "hidden"}>
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className="block">
                     <span className={label}>Department</span>
@@ -762,7 +817,7 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setBookStep(2)}
+                    onClick={advanceBookStep}
                     data-step-next
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#163E39] px-7 py-3.5 text-[14px] font-semibold text-[#FBF7F0] transition-all hover:bg-[#2F6B5F] active:scale-[0.98] cursor-pointer"
                   >

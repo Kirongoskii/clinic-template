@@ -74,92 +74,46 @@ function Hero() {
   };
 
   return (
-    <section id="top" className="relative flex flex-col bg-[#FBF7F0] pt-16 lg:h-[100svh] lg:min-h-[540px]">
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:min-h-0 lg:grid-cols-12">
-        <div className="relative order-2 flex flex-col justify-center px-5 py-8 md:px-10 lg:order-1 lg:col-span-6 lg:min-h-0 lg:py-4">
-          <h1 className="animate-rise font-editorial text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02] tracking-[-0.03em] text-[#163E39] lg:text-[clamp(2.6rem,min(4.8vw,9.5svh),4.8rem)]">
-            Considered care, precisely delivered.
-          </h1>
-          <p className="animate-rise-1 mt-4 max-w-lg text-[15px] leading-relaxed text-[#34504A] md:text-base">
-            Dentistry, clear aligners, health checks and dermatology on James Gichuru Road. Clear KSh fees, with SHA/SHIF and private insurance accepted.
-          </p>
-          <div className="animate-rise-2 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href="#book" className="group inline-flex items-center gap-3 rounded-full bg-[#163E39] px-6 py-3.5 text-[14px] font-medium text-[#FBF7F0] transition hover:bg-[#2F6B5F]">
-              Book an appointment
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a href="#treatments" className="inline-flex items-center py-2 text-[14px] font-medium text-[#163E39] underline decoration-[#163E39]/30 underline-offset-[6px] transition hover:decoration-[#163E39]">
-              See treatments and prices
-            </a>
+    <section id="top" className="relative bg-[#F6F9F8] pt-24 pb-12 md:pt-28 md:pb-16">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <p className="text-[14px] font-medium text-[#2F6B5F]">
+              James Gichuru Road, Lavington · Open Mon–Sat
+            </p>
+            <h1 className="animate-rise mt-3 font-editorial text-[clamp(2.25rem,4.4vw,3.65rem)] leading-[1.08] tracking-[-0.03em] text-[#163E39]">
+              Private dental care and family medicine in Lavington.
+            </h1>
+            <p className="animate-rise-1 mt-5 max-w-lg text-[16px] leading-relaxed text-[#34504A]">
+              Dentistry, clear aligners, health checks and dermatology with upfront KSh fees. Same-day appointments available, and we accept SHA/SHIF and major private insurers.
+            </p>
+            <div className="animate-rise-2 mt-8">
+              <button
+                type="button"
+                onClick={() => requestBooking({ department: dept, specialist, date: day || undefined })}
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#163E39] px-7 py-4 text-[15px] font-semibold text-[#FBF7F0] transition hover:bg-[#2F6B5F] cursor-pointer"
+              >
+                Book an appointment
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <p className="mt-4 text-[13.5px] text-[#4F625C]">
+                Consultations from KSh 3,000 · Direct billing for Jubilee, AAR, Britam &amp; SHA/SHIF
+              </p>
+            </div>
           </div>
-          <p className="animate-rise-3 mt-6 text-[13.5px] text-[#4F625C]">Consultations from KSh 3,000 · Same-day appointments available</p>
-        </div>
 
-        <div className="relative order-1 h-[34svh] min-h-[250px] overflow-hidden lg:order-2 lg:col-span-6 lg:h-auto lg:min-h-0">
-          <Image
-            src="/images/care-consult.webp"
-            alt="A doctor talking with a patient during a consultation"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="animate-kenburns object-cover object-[55%_35%]"
-          />
-        </div>
-      </div>
-
-      {/* Instant appointment strip */}
-      <div className="relative z-10 bg-[#163E39] text-[#FBF7F0]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 md:grid-cols-[auto_1fr_1fr_1fr_auto] md:items-stretch">
-          <div className="col-span-2 flex items-center gap-3 border-b border-[#FBF7F0]/10 px-5 py-3 md:col-span-1 md:border-b-0 md:border-r md:px-8 md:py-0">
-            <CalendarCheck className="h-4 w-4 text-[#F0B49A]" />
-            <span className="font-tabular text-[13px] font-medium ">Book a visit</span>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E7EEE8] shadow-[0_20px_50px_-24px_rgba(22,62,57,0.28)]">
+              <Image
+                src="/images/care-consult.webp"
+                alt="A doctor talking with a patient during a consultation at Lavington Dental and Medical"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[55%_35%]"
+              />
+            </div>
           </div>
-          <label className="flex flex-col justify-center border-b border-r border-[#FBF7F0]/10 px-5 py-3 md:border-b-0 md:px-6">
-            <span className="font-tabular text-[13px] text-[#FBF7F0]/55 font-medium">Department</span>
-            <select
-              value={dept}
-              onChange={(e) => onDept(e.target.value as DepartmentId)}
-              className="mt-1 w-full appearance-none bg-transparent text-[14px] text-[#FBF7F0] outline-none [&>option]:text-[#163E39]"
-            >
-              {DEPARTMENTS.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.short}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col justify-center border-b border-[#FBF7F0]/10 px-5 py-3 md:border-b-0 md:border-r md:px-6">
-            <span className="font-tabular text-[13px] text-[#FBF7F0]/55 font-medium">Specialist</span>
-            <select
-              value={specialist}
-              onChange={(e) => setSpecialist(e.target.value)}
-              className="mt-1 w-full appearance-none bg-transparent text-[14px] text-[#FBF7F0] outline-none [&>option]:text-[#163E39]"
-            >
-              {SPECIALISTS.map((s) => (
-                <option key={s.id} value={s.name}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="col-span-2 flex flex-col justify-center border-b border-[#FBF7F0]/10 px-5 py-3 md:col-span-1 md:border-b-0 md:border-r md:px-6">
-            <span className="font-tabular text-[13px] text-[#FBF7F0]/55 font-medium">Preferred day</span>
-            <input
-              type="date"
-              value={day}
-              min={todayISO(0)}
-              onChange={(e) => setDay(e.target.value)}
-              className="mt-1 w-full bg-transparent font-tabular text-[14px] text-[#FBF7F0] outline-none [color-scheme:dark]"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={() => requestBooking({ department: dept, specialist, date: day || undefined })}
-            className="group col-span-2 flex items-center justify-center gap-3 bg-[#F0B49A] px-8 py-4 text-[13px] font-semibold text-[#163E39] transition hover:bg-[#F6CBB6] md:col-span-1"
-          >
-            Book visit
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
         </div>
       </div>
     </section>
@@ -809,7 +763,7 @@ function Booking({ explorerDept }: { explorerDept: DepartmentId }) {
                   <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder="Symptoms, preferences or questions" className={`${field} resize-none`} />
                 </label>
 
-                {error && <p className="border-l-2 border-[#F0B49A] bg-[#E7EEE8] px-4 py-2 text-[13px]">{error}</p>}
+                {error && <p className="rounded-lg border border-[#F0B49A] bg-[#E7EEE8] px-4 py-2 text-[13px]">{error}</p>}
 
                 <div className="flex flex-col gap-4 border-t border-[#163E39]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                   <div>

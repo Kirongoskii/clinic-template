@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Figtree } from "next/font/google";
+import { Plus_Jakarta_Sans, Figtree } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Fraunces({
+const instrumentSerif = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
@@ -16,7 +17,7 @@ const plusJakarta = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "Lavington Dental & Medical | Private Dental, Aesthetics & Family Medicine · Nairobi",
+  title: "Dental & family clinic in Lavington, Nairobi | Lavington Dental & Medical",
   description:
     "A premier private specialist dental, aesthetics and family medical studio on James Gichuru Road, Lavington, Nairobi. Same-day slots, transparent KSh pricing, SHA/SHIF and private insurance.",
   keywords: [

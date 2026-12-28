@@ -192,7 +192,7 @@ export default function AdminPage() {
           </label>
         </section>
 
-        {error && <p className="mt-4 border-l-2 border-[#9b4a3a] bg-white px-4 py-2 text-[13px]">{error}</p>}
+        {error && <p className="mt-4 rounded-lg border border-[#9b4a3a]/40 bg-white px-4 py-2 text-[13px]">{error}</p>}
 
         {/* Desktop table */}
         <section className="mt-5 hidden overflow-hidden border border-[#163E39]/12 bg-white md:block">

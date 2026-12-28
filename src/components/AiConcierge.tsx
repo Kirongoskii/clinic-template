@@ -116,7 +116,7 @@ export default function AiConcierge() {
                   m.role === "user"
                     ? "bg-[#2F6B5F] text-[#FBF7F0]"
                     : m.urgent
-                      ? "border-l-2 border-[#F0B49A] bg-[#E7EEE8] text-[#163E39]"
+                      ? "rounded-xl bg-[#E7EEE8] text-[#163E39]"
                       : "border border-[#163E39]/10 bg-white text-[#163E39]"
                 }`}
               >

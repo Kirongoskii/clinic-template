@@ -75,36 +75,36 @@ function Hero() {
   };
 
   return (
-    <section id="top" className="relative bg-[#F6F9F8] pt-24 pb-12 md:pt-28 md:pb-16">
+    <section id="top" className="relative bg-[#0B2D26] pt-24 pb-14 text-[#FBF7F0] md:pt-32 md:pb-20">
       <div className="mx-auto max-w-[1360px] px-5 md:px-10">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <p className="text-[14px] font-medium text-[#2F6B5F]">
+          <div className="lg:col-span-7">
+            <p className="text-[14px] font-medium text-[#F0B49A]">
               James Gichuru Road, Lavington · Open Mon–Sat
             </p>
-            <h1 className="animate-rise mt-3 font-editorial text-[clamp(2.25rem,4.4vw,3.65rem)] leading-[1.08] tracking-[-0.03em] text-[#163E39]">
-              Private dental care and family medicine in Lavington.
+            <h1 className="animate-rise mt-4 font-editorial text-[clamp(3rem,6.2vw,5.4rem)] leading-[0.95] tracking-[-0.035em] text-[#FBF7F0]">
+              Private dental and family medicine in Lavington.
             </h1>
-            <p className="animate-rise-1 mt-5 max-w-lg text-[16px] leading-relaxed text-[#34504A]">
-              Dentistry, clear aligners, health checks and dermatology with upfront KSh fees. Same-day appointments available, and we accept SHA/SHIF and major private insurers.
+            <p className="animate-rise-1 mt-6 max-w-lg text-[16.5px] leading-relaxed text-[#FBF7F0]/78">
+              Upfront KSh fees, same-day appointments, and direct billing for SHA/SHIF and major insurers.
             </p>
-            <div className="animate-rise-2 mt-8">
+            <div className="animate-rise-2 mt-9">
               <button
                 type="button"
                 onClick={() => requestBooking({ department: dept, specialist, date: day || undefined })}
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#163E39] px-7 py-4 text-[15px] font-semibold text-[#FBF7F0] transition hover:bg-[#2F6B5F] cursor-pointer"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#F0B49A] px-8 py-4 text-[15.5px] font-semibold text-[#0B2D26] transition hover:bg-[#F5C6B1] cursor-pointer shadow-lg"
               >
                 Book an appointment
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <p className="mt-4 text-[13.5px] text-[#4F625C]">
-                Consultations from KSh 3,000 · Direct billing for Jubilee, AAR, Britam &amp; SHA/SHIF
+              <p className="mt-4 text-[13.5px] text-[#FBF7F0]/60">
+                Consultations from KSh 3,000 · Jubilee, AAR, Britam &amp; SHA/SHIF accepted
               </p>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E7EEE8] shadow-[0_20px_50px_-24px_rgba(22,62,57,0.28)]">
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#163E39] shadow-[0_28px_64px_-24px_rgba(0,0,0,0.65)]">
               <Image
                 src="/images/care-consult.webp"
                 alt="A doctor talking with a patient during a consultation at Lavington Dental and Medical"
@@ -147,19 +147,24 @@ function Treatments() {
           </div>
         </div>
 
-        <div className="no-scrollbar reveal mt-8 flex gap-2 overflow-x-auto pb-1">
-          {[{ id: "all" as const, short: "All treatments", index: "00" }, ...DEPARTMENTS].map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              onClick={() => setFilter(d.id)}
-              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${
-                filter === d.id ? "border-[#163E39] bg-[#163E39] text-[#FBF7F0]" : "border-[#163E39]/15 bg-transparent text-[#163E39] hover:border-[#163E39]/50"
-              }`}
-            >
-              {d.short}
-            </button>
-          ))}
+        <div className="reveal mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-[#163E39]/15 pb-8" role="tablist" aria-label="Filter treatments by department">
+          {[{ id: "all" as const, short: "All Care", index: "00" }, ...DEPARTMENTS].map((d) => {
+            const active = filter === d.id;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(d.id)}
+                className={`cursor-pointer font-editorial text-[clamp(1.85rem,3.6vw,3.1rem)] leading-[1.05] tracking-[-0.03em] transition-colors ${
+                  active ? "text-[#0B2D26]" : "text-[#0B2D26]/22 hover:text-[#0B2D26]/65"
+                }`}
+              >
+                {d.short}
+              </button>
+            );
+          })}
         </div>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-12">

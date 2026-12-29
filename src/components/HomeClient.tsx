@@ -75,36 +75,36 @@ function Hero() {
   };
 
   return (
-    <section id="top" className="relative bg-[#0B2D26] pt-24 pb-14 text-[#FBF7F0] md:pt-32 md:pb-20">
+    <section id="top" className="relative border-b border-[#163E39]/10 bg-[#F7FAF9] pt-24 pb-14 text-[#0B2D26] md:pt-30 md:pb-20">
       <div className="mx-auto max-w-[1360px] px-5 md:px-10">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="text-[14px] font-medium text-[#F0B49A]">
+            <p className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-[#226155]">
               James Gichuru Road, Lavington · Open Mon–Sat
             </p>
-            <h1 className="animate-rise mt-4 font-editorial text-[clamp(3rem,6.2vw,5.4rem)] leading-[0.95] tracking-[-0.035em] text-[#FBF7F0]">
+            <h1 className="animate-rise mt-4 font-editorial text-[clamp(2.9rem,5.5vw,4.9rem)] leading-[0.96] tracking-[-0.035em] text-[#0B2D26]">
               Private dental and family medicine in Lavington.
             </h1>
-            <p className="animate-rise-1 mt-6 max-w-lg text-[16.5px] leading-relaxed text-[#FBF7F0]/78">
+            <p className="animate-rise-1 mt-6 max-w-lg text-[16.5px] leading-relaxed text-[#2F4B44]">
               Upfront KSh fees, same-day appointments, and direct billing for SHA/SHIF and major insurers.
             </p>
             <div className="animate-rise-2 mt-9">
               <button
                 type="button"
                 onClick={() => requestBooking({ department: dept, specialist, date: day || undefined })}
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#F0B49A] px-8 py-4 text-[15.5px] font-semibold text-[#0B2D26] transition hover:bg-[#F5C6B1] cursor-pointer shadow-lg"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#0B2D26] px-8 py-4 text-[15.5px] font-semibold text-[#FBF7F0] transition hover:bg-[#1E594E] cursor-pointer shadow-[0_14px_30px_-14px_rgba(11,45,38,0.45)]"
               >
                 Book an appointment
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <p className="mt-4 text-[13.5px] text-[#FBF7F0]/60">
+              <p className="mt-4 text-[13.5px] text-[#456058]">
                 Consultations from KSh 3,000 · Jubilee, AAR, Britam &amp; SHA/SHIF accepted
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#163E39] shadow-[0_28px_64px_-24px_rgba(0,0,0,0.65)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#E7EEE8] shadow-[0_24px_54px_-24px_rgba(11,45,38,0.22)]">
               <Image
                 src="/images/care-consult.webp"
                 alt="A doctor talking with a patient during a consultation at Lavington Dental and Medical"
@@ -147,7 +147,7 @@ function Treatments() {
           </div>
         </div>
 
-        <div className="reveal mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-[#163E39]/15 pb-8" role="tablist" aria-label="Filter treatments by department">
+        <div className="reveal mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-[#163E39]/15" role="tablist" aria-label="Filter treatments by department">
           {[{ id: "all" as const, short: "All Care", index: "00" }, ...DEPARTMENTS].map((d) => {
             const active = filter === d.id;
             return (
@@ -157,8 +157,10 @@ function Treatments() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(d.id)}
-                className={`cursor-pointer font-editorial text-[clamp(1.85rem,3.6vw,3.1rem)] leading-[1.05] tracking-[-0.03em] transition-colors ${
-                  active ? "text-[#0B2D26]" : "text-[#0B2D26]/22 hover:text-[#0B2D26]/65"
+                className={`-mb-px cursor-pointer border-b-2 pb-3.5 text-[15px] font-semibold transition-colors ${
+                  active
+                    ? "border-[#0B2D26] text-[#0B2D26]"
+                    : "border-transparent text-[#4F625C] hover:text-[#0B2D26]"
                 }`}
               >
                 {d.short}
@@ -167,8 +169,13 @@ function Treatments() {
           })}
         </div>
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-12">
-          <ol className="divide-y divide-[#163E39]/10 border-y border-[#163E39]/15 lg:col-span-8">
+        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+          <div className="overflow-hidden border border-[#163E39]/14 bg-white lg:col-span-8">
+            <div className="grid grid-cols-[1fr_auto] border-b border-[#163E39]/14 bg-[#F2F7F5] px-4 py-3 font-tabular text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2F6B5F] md:px-6">
+              <span>Treatment &amp; duration</span>
+              <span>Published fee</span>
+            </div>
+          <ol className="divide-y divide-[#163E39]/10 px-4 md:px-6">
             {list.map((t) => {
               const d = departmentById(t.department);
               return (
@@ -201,6 +208,7 @@ function Treatments() {
               );
             })}
           </ol>
+          </div>
 
           <aside className="reveal lg:col-span-4">
             <div className="group relative aspect-[4/3] overflow-hidden lg:aspect-[4/5]">

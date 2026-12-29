@@ -104,7 +104,7 @@ function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#163E39] shadow-[0_28px_64px_-24px_rgba(0,0,0,0.65)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#163E39] shadow-[0_28px_64px_-24px_rgba(0,0,0,0.65)]">
               <Image
                 src="/images/care-consult.webp"
                 alt="A doctor talking with a patient during a consultation at Lavington Dental and Medical"
